@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E1220">
+
+    <!-- TOP NAVBAR -->
+    <LinearLayout
+        android:id="@+id/navbar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="#0E1220"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Hamburger Menu Button -->
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_menu"
+            android:contentDescription="Open Menu" />
+
+        <!-- App Title -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/darker_grotesque_light"
+            android:gravity="center"
+            android:text="PixelVault"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Username -->
+        <TextView
+            android:id="@+id/txtUsNavername"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="\@username"
+            android:textColor="#AAAAAA"
+            android:textSize="13sp"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Profile Picture -->
+        <ImageView
+            android:id="@+id/imgProfile"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="#0E1220"
+            android:src="@drawable/ic_person"
+            android:contentDescription="Profile Picture" />
+
+    </LinearLayout>
+    <!-- TOP NAVBAR P2 -->
+    <View
+        android:id="@+id/navbarDivider"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="#2FD3BD"
+        app:layout_constraintTop_toBottomOf="@id/navbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- GREETING -->
+    <TextView
+        android:id="@+id/tvHello"
+        android:layout_width="326dp"
+        android:layout_height="109dp"
+        android:layout_marginStart="20dp"
+        android:fontFamily="@font/darker_grotesque_semibold"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="0dp"
+        android:text="Hello!"
+        android:textColor="#19D5C7"
+        android:textSize="96sp"
+        android:textStyle="bold"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/navbar" />
+
+    <!-- SEARCH BAR -->
+
+    <TextView
+        android:id="@+id/txtUsername"
+        android:layout_width="207dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="44dp"
+        android:layout_marginTop="1dp"
+        android:fontFamily="@font/darker_grotesque_light"
+        android:text="\@username"
+        android:textColor="#19D5C7"
+        android:textSize="30sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvHello" />
+
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_height="26dp"
+        android:layout_marginStart="45dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="45dp"
+        android:background="@drawable/search_border"
+        android:drawableEnd="@drawable/ic_search"
+        android:hint="Search by project name, asset name, ..."
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#777777"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_width="0dp"
+        app:layout_constraintTop_toBottomOf="@id/txtUsername" />
+
+    <!-- CARDS GRID -->
+
+    <!-- Projects Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardProjects"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="45dp"
+        android:layout_marginEnd="8dp"
+        app:cardBackgroundColor="#0E1220"
+        app:cardCornerRadius="8dp"
+        app:layout_constraintTop_toBottomOf="@id/etSearch"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/cardAssets"
+        app:strokeColor="#2FD3BD"
+        app:strokeWidth="1dp"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            >
+
+            <TextView
+                android:id="@+id/txtProjectsCount"
+                android:layout_width="90dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="1dp"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="0"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtProjects"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="Projects"
+                android:textColor="#AAAAAA"
+                android:textSize="35sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Assets Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardAssets"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="45dp"
+        app:cardBackgroundColor="#000000"
+        app:cardCornerRadius="8dp"
+        app:layout_constraintTop_toBottomOf="@id/etSearch"
+        app:layout_constraintStart_toEndOf="@id/cardProjects"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:strokeColor="#2FD3BD"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtAssetsCount"
+                android:layout_width="89dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="0"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="Assets"
+                android:textColor="#AAAAAA"
+                android:textSize="35sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Tags Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardTags"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="45dp"
+        android:layout_marginEnd="8dp"
+        app:cardBackgroundColor="#0E1220"
+        app:cardCornerRadius="8dp"
+        app:layout_constraintTop_toBottomOf="@id/cardProjects"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/cardRecycleBin"
+        app:strokeColor="#2FD3BD"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtTagsCount"
+                android:layout_width="94dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="0"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="Tags"
+                android:textColor="#AAAAAA"
+                android:textSize="35sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Recycle Bin Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardRecycleBin"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="45dp"
+        app:cardBackgroundColor="#0E1220"
+        app:cardCornerRadius="8dp"
+        app:layout_constraintTop_toBottomOf="@id/cardAssets"
+        app:layout_constraintStart_toEndOf="@id/cardTags"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:strokeColor="#2FD3BD"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtRecycleBinCount"
+                android:layout_width="73dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="0"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/darker_grotesque_light"
+                android:text="Recycle Bin"
+                android:textAlignment="center"
+                android:textColor="#AAAAAA"
+                android:textSize="30sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- FAB + Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
+        android:contentDescription="Add New"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="#2FD3BD"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
